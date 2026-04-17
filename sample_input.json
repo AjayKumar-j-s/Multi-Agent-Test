@@ -1,0 +1,39 @@
+[
+  {
+    "feature_name": "User Authentication",
+    "description": "Allow registered users to log into the system using their email and password. The system should validate credentials, create a session, and redirect the user to the dashboard on success.",
+    "acceptance_criteria": [
+      "A user with valid email and password is authenticated and redirected to the dashboard",
+      "A user with an invalid password sees the error message: 'Invalid email or password'",
+      "A user account locked after 5 consecutive failed login attempts displays: 'Account locked. Please contact support'",
+      "A successful login creates a session token that is valid for 24 hours",
+      "The login form disables the submit button and shows a loading state while authentication is in progress"
+    ],
+    "edge_cases": [
+      "Email field contains only whitespace characters",
+      "Password is exactly 1 character long",
+      "Email is in valid format but is not registered in the system",
+      "User submits the login form multiple times rapidly by double-clicking the button",
+      "SQL injection string is entered in the email field (e.g. ' OR '1'='1)"
+    ]
+  },
+  {
+    "feature_name": "Smart Notification Delivery",
+    "description": "The system should deliver notifications to users based on their preferences and activity patterns. Users can opt-in or opt-out of notification types. Notifications are delivered via email, push, or in-app depending on availability and user settings. The system should avoid sending duplicate notifications within a configurable cooldown window.",
+    "acceptance_criteria": [
+      "Users receive notifications only through their preferred delivery channels",
+      "Duplicate notifications for the same event are suppressed within the cooldown window",
+      "Users who have opted out of a notification type do not receive it",
+      "Notifications are delivered within an acceptable latency window after the triggering event"
+    ],
+    "edge_cases": [
+      "User has not configured any preferred notification channel",
+      "All of the user's preferred delivery channels are temporarily unavailable at the time of delivery",
+      "The same event triggers two notification requests simultaneously (race condition)",
+      "A user opts out of a notification type while a batch delivery for that type is already in progress",
+      "The cooldown window expires at the exact millisecond a new notification for the same event is triggered",
+      "Notification content contains special characters, Unicode symbols, or emojis",
+      "The user's account is deactivated after the notification is created but before it is delivered"
+    ]
+  }
+]
